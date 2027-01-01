@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parth — projects</title>
+  <meta name="description" content="Original AI and developer tools plus local-first web apps by Parth: mini-agent-graph, notes-rag, envguard, frame-finder, habit-grid, kanban-lite.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <p class="eyebrow">portfolio · github.com/parth-3010</p>
+    <h1>Parth</h1>
+    <p class="lede">Practical AI and developer tools, plus small local-first web apps — built from scratch in Python and JavaScript.</p>
+    <div class="hero-links">
+      <a class="button primary" href="https://github.com/parth-3010">GitHub profile</a>
+      <a class="button ghost" href="https://github.com/parth-3010?tab=repositories">All repositories</a>
+    </div>
+    <ul class="facts" aria-label="Quick facts">
+      <li><strong>6</strong> original projects</li>
+      <li><strong>76</strong> unit tests</li>
+      <li><strong>MIT</strong> licensed</li>
+      <li><strong>0</strong> required API keys for demos</li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="group" aria-labelledby="ai-heading">
+      <header class="group-head">
+        <h2 id="ai-heading">AI &amp; Agents</h2>
+        <p>Orchestration and retrieval without framework lock-in.</p>
+      </header>
+      <div class="cards">
+        <article class="card accent-indigo">
+          <div class="card-top">
+            <h3>mini-agent-graph</h3>
+            <span class="lang">Python</span>
+          </div>
+          <p>A tiny stateful graph and tool-using ReAct agent runtime. Named nodes, conditional routing, retries, step traces, a safe AST calculator, and an offline scripted demo that runs with zero API keys.</p>
+          <ul class="tags">
+            <li>graphs</li><li>agents</li><li>stdlib only</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/parth-3010/mini-agent-graph">Source</a>
+          </div>
+        </article>
+
+        <article class="card accent-indigo">
+          <div class="card-top">
+            <h3>notes-rag</h3>
+            <span class="lang">Python</span>
+          </div>
+          <p>Local-first RAG over Markdown vaults: incremental BM25 index, heading-aware chunking, cited extractive answers, optional OpenAI-compatible LLM synthesis, and a local chat UI.</p>
+          <ul class="tags">
+            <li>rag</li><li>bm25</li><li>markdown</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/parth-3010/notes-rag">Source</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="tools-heading">
+      <header class="group-head">
+        <h2 id="tools-heading">Developer tools</h2>
+        <p>Small CLIs that catch problems before they ship and clean up messy folders.</p>
+      </header>
+      <div class="cards">
+        <article class="card accent-teal">
+          <div class="card-top">
+            <h3>envguard</h3>
+            <span class="lang">Python</span>
+          </div>
+          <p>Zero-dependency secret scanner for files and git staged content. Known token formats, generic credential assignments, high-entropy detection, sensitive filenames, masked output, JSON reports, and a pre-commit hook installer.</p>
+          <ul class="tags">
+            <li>security</li><li>git hooks</li><li>cli</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/parth-3010/envguard">Source</a>
+          </div>
+        </article>
+
+        <article class="card accent-teal">
+          <div class="card-top">
+            <h3>frame-finder</h3>
+            <span class="lang">Python</span>
+          </div>
+          <p>Find duplicate and near-duplicate photos with perceptual hashes implemented from scratch (dHash and aHash), union-find grouping, keep-best-copy suggestions, and read-only text/JSON reports.</p>
+          <ul class="tags">
+            <li>computer vision</li><li>perceptual hash</li><li>pillow</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/parth-3010/frame-finder">Source</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="web-heading">
+      <header class="group-head">
+        <h2 id="web-heading">Web apps — live demos</h2>
+        <p>Static, offline-first apps. Your data stays in your browser.</p>
+      </header>
+      <div class="cards">
+        <article class="card accent-amber">
+          <div class="card-top">
+            <h3>habit-grid</h3>
+            <span class="lang">JS · HTML · CSS</span>
+          </div>
+          <p>An offline habit tracker with 12-week contribution-style grids, streak and consistency stats, custom colors, JSON export/import, and light/dark/auto themes.</p>
+          <ul class="tags">
+            <li>localStorage</li><li>a11y</li><li>no build step</li>
+          </ul>
+          <div class="card-links">
+            <a class="live" href="https://parth-3010.github.io/habit-grid/">Live demo</a>
+            <a href="https://github.com/parth-3010/habit-grid">Source</a>
+          </div>
+        </article>
+
+        <article class="card accent-amber">
+          <div class="card-top">
+            <h3>kanban-lite</h3>
+            <span class="lang">JS · HTML · CSS</span>
+          </div>
+          <p>A local-first kanban board with drag-and-drop across columns, keyboard-accessible card controls, live-region announcements, JSON backup and restore, and dark mode.</p>
+          <ul class="tags">
+            <li>drag &amp; drop</li><li>localStorage</li><li>no build step</li>
+          </ul>
+          <div class="card-links">
+            <a class="live" href="https://parth-3010.github.io/kanban-lite/">Live demo</a>
+            <a href="https://github.com/parth-3010/kanban-lite">Source</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Built with plain HTML &amp; CSS · hosted on GitHub Pages</p>
+    <p><a href="https://github.com/parth-3010/parth-3010">Source for this page</a></p>
+  </footer>
+</div>
+</body>
+</html>
