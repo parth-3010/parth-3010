@@ -37,11 +37,11 @@ FALLBACK = {
     "repo_count": 19,
     "primary": {"JavaScript": 9, "Python": 7, "HTML": 2, "Jupyter Notebook": 1},
     "bytes": {
+        "JavaScript": 335951,
         "Jupyter Notebook": 327724,
-        "JavaScript": 288729,
         "Python": 247965,
-        "CSS": 98611,
-        "HTML": 95084,
+        "CSS": 99236,
+        "HTML": 93848,
         "Dockerfile": 1731,
     },
 }

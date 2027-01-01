@@ -301,7 +301,7 @@
       </div>
       <div class="card reveal">
         <h3>Code composition by bytes</h3>
-        <p class="hint">1.06 MB ACROSS ALL REPOS</p>
+        <p class="hint">1.11 MB ACROSS ALL REPOS</p>
         <div class="chart-box tall"><canvas id="byteDoughnut"></canvas></div>
       </div>
       <div class="card wide reveal">
@@ -517,10 +517,10 @@ if (window.Chart) {
   new Chart(document.getElementById("byteDoughnut"), {
     type: "doughnut",
     data: {
-      labels: ["Jupyter", "JavaScript", "Python", "CSS", "HTML", "Docker"],
+      labels: ["JavaScript", "Jupyter", "Python", "CSS", "HTML", "Docker"],
       datasets: [{
-        data: [327724, 288729, 247965, 98611, 95084, 1731],
-        backgroundColor: ["#a06bff", "#e51376", "#0e77ee", "#57c7ff", "#02d3b0", "#5a6aa0"],
+        data: [335951, 327724, 247965, 99236, 93848, 1731],
+        backgroundColor: ["#e51376", "#a06bff", "#0e77ee", "#57c7ff", "#02d3b0", "#5a6aa0"],
         borderColor: "#0b1233", borderWidth: 3, hoverOffset: 6
       }]
     },
