@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Parth — projects</title>
-  <meta name="description" content="Original AI and developer tools plus local-first web apps by Parth: mini-agent-graph, notes-rag, envguard, frame-finder, habit-grid, kanban-lite.">
+  <meta name="description" content="Original AI and developer tools plus local-first web apps by Parth: mini-agent-graph, notes-rag, envguard, frame-finder, tiny-summarize, habit-grid, kanban-lite, settle-up, flashcards, regex-gym, pathfinder-lab, knight-tour, minisweeper.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -19,8 +19,8 @@
       <a class="button ghost" href="https://github.com/parth-3010?tab=repositories">All repositories</a>
     </div>
     <ul class="facts" aria-label="Quick facts">
-      <li><strong>6</strong> original projects</li>
-      <li><strong>76</strong> unit tests</li>
+      <li><strong>13</strong> original projects</li>
+      <li><strong>189</strong> unit tests</li>
       <li><strong>MIT</strong> licensed</li>
       <li><strong>0</strong> required API keys for demos</li>
     </ul>
@@ -96,6 +96,20 @@
             <a href="https://github.com/parth-3010/frame-finder">Source</a>
           </div>
         </article>
+
+        <article class="card accent-teal">
+          <div class="card-top">
+            <h3>tiny-summarize</h3>
+            <span class="lang">Python</span>
+          </div>
+          <p>Extractive text summarization in pure Python. TextRank, TF-IDF, and lead baselines score sentences for salience, an MMR pass keeps the summary diverse and non-redundant, and a small CLI prints text, bullets, or JSON.</p>
+          <ul class="tags">
+            <li>nlp</li><li>textrank</li><li>stdlib only</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/parth-3010/tiny-summarize">Source</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -132,6 +146,96 @@
           <div class="card-links">
             <a class="live" href="https://parth-3010.github.io/kanban-lite/">Live demo</a>
             <a href="https://github.com/parth-3010/kanban-lite">Source</a>
+          </div>
+        </article>
+
+        <article class="card accent-amber">
+          <div class="card-top">
+            <h3>settle-up</h3>
+            <span class="lang">JS · HTML · CSS</span>
+          </div>
+          <p>Split group expenses and settle debts with the fewest transfers. Cent-exact balance math, a greedy settlement pass, a starter trip group, JSON export, and everything saved in your browser.</p>
+          <ul class="tags">
+            <li>finance</li><li>localStorage</li><li>no build step</li>
+          </ul>
+          <div class="card-links">
+            <a class="live" href="https://parth-3010.github.io/settle-up/">Live demo</a>
+            <a href="https://github.com/parth-3010/settle-up">Source</a>
+          </div>
+        </article>
+
+        <article class="card accent-amber">
+          <div class="card-top">
+            <h3>flashcards</h3>
+            <span class="lang">JS · HTML · CSS</span>
+          </div>
+          <p>Spaced-repetition flashcards built on the SM-2 algorithm. Decks, due queues, four-grade reviews with keyboard shortcuts, interval previews, and deck stats — all local-first.</p>
+          <ul class="tags">
+            <li>sm-2</li><li>learning</li><li>localStorage</li>
+          </ul>
+          <div class="card-links">
+            <a class="live" href="https://parth-3010.github.io/flashcards/">Live demo</a>
+            <a href="https://github.com/parth-3010/flashcards">Source</a>
+          </div>
+        </article>
+
+        <article class="card accent-amber">
+          <div class="card-top">
+            <h3>regex-gym</h3>
+            <span class="lang">JS · HTML · CSS</span>
+          </div>
+          <p>Forty guided regex challenges with a live matcher that shows real match highlights, hints, and per-challenge progress saved locally. A pure UMD logic module keeps scoring and evaluation tested.</p>
+          <ul class="tags">
+            <li>regex</li><li>learning</li><li>localStorage</li>
+          </ul>
+          <div class="card-links">
+            <a class="live" href="https://parth-3010.github.io/regex-gym/">Live demo</a>
+            <a href="https://github.com/parth-3010/regex-gym">Source</a>
+          </div>
+        </article>
+
+        <article class="card accent-amber">
+          <div class="card-top">
+            <h3>pathfinder-lab</h3>
+            <span class="lang">JS · HTML · CSS</span>
+          </div>
+          <p>Watch BFS, DFS, Dijkstra, and A* explore a grid. Paint walls, drag the start and goal markers, generate a perfect maze, and animate the search with live visited and path stats.</p>
+          <ul class="tags">
+            <li>pathfinding</li><li>a*</li><li>canvas</li>
+          </ul>
+          <div class="card-links">
+            <a class="live" href="https://parth-3010.github.io/pathfinder-lab/">Live demo</a>
+            <a href="https://github.com/parth-3010/pathfinder-lab">Source</a>
+          </div>
+        </article>
+
+        <article class="card accent-amber">
+          <div class="card-top">
+            <h3>knight-tour</h3>
+            <span class="lang">JS · HTML · CSS</span>
+          </div>
+          <p>Warnsdorff's rule plus backtracking finds knight's tours on boards from 5×5 to 8×8. Pick a start square, solve, and watch the knight hop across the canvas with move numbers and speed control.</p>
+          <ul class="tags">
+            <li>algorithms</li><li>canvas</li><li>animation</li>
+          </ul>
+          <div class="card-links">
+            <a class="live" href="https://parth-3010.github.io/knight-tour/">Live demo</a>
+            <a href="https://github.com/parth-3010/knight-tour">Source</a>
+          </div>
+        </article>
+
+        <article class="card accent-amber">
+          <div class="card-top">
+            <h3>minisweeper</h3>
+            <span class="lang">JS · HTML · CSS</span>
+          </div>
+          <p>Seeded minesweeper with first-click safety, flood fill, flags, chording, Flag mode for touch, autosave, and per-difficulty best times. Same seed and first click replay the same board.</p>
+          <ul class="tags">
+            <li>game</li><li>localStorage</li><li>a11y</li>
+          </ul>
+          <div class="card-links">
+            <a class="live" href="https://parth-3010.github.io/minisweeper/">Live demo</a>
+            <a href="https://github.com/parth-3010/minisweeper">Source</a>
           </div>
         </article>
       </div>
