@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="652" viewBox="0 0 1200 652" role="img" aria-label="Profile statistics and language charts">
+<rect x="1" y="1" width="1198" height="650" rx="18" fill="#0b1233" stroke="#26326b" stroke-width="1.5"/>
+<rect class="trance" x="40" y="34" width="26" height="4" rx="2" fill="#e51376"/>
+<text x="40" y="66" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="750" fill="#ffffff">Profile results</text>
+<text x="1160" y="64" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#93a3dd" letter-spacing="1.4">LIVE GITHUB DATA  ·  WEEKLY REFRESH</text>
+<line x1="40" y1="84" x2="1160" y2="84" stroke="#26326b" stroke-width="1.2"/>
+<text class="trance" x="40" y="158" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="76" font-weight="800" fill="#e51376">13</text>
+<text x="44" y="186" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#93a3dd" letter-spacing="1.6">PROJECTS SHIPPED</text>
+<line x1="212" y1="112" x2="212" y2="192" stroke="#26326b" stroke-width="1.2"/>
+<text x="244" y="146" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="34" font-weight="700" fill="#ffffff">8</text>
+<text x="246" y="172" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#6b7bb0">live demos</text>
+<text x="474" y="146" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="34" font-weight="700" fill="#ffffff">189</text>
+<text x="476" y="172" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#6b7bb0">unit tests</text>
+<text x="704" y="146" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="34" font-weight="700" fill="#ffffff">19</text>
+<text x="706" y="172" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#6b7bb0">repositories</text>
+<text x="934" y="146" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="34" font-weight="700" fill="#ffffff">0</text>
+<text x="936" y="172" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#6b7bb0">api keys</text>
+<line x1="40" y1="210" x2="1160" y2="210" stroke="#26326b" stroke-width="1.2"/>
+<text x="40" y="244" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">Projects by primary language</text>
+<text x="1160" y="244" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#6b7bb0" letter-spacing="1.4">REPO COUNT</text>
+<line x1="210.0" y1="262" x2="210.0" y2="452" stroke="#1c2756" stroke-width="1"/>
+<text x="210.0" y="470" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" fill="#6b7bb0">0</text>
+<line x1="343.3" y1="262" x2="343.3" y2="452" stroke="#1c2756" stroke-width="1"/>
+<text x="343.3333333333333" y="470" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" fill="#6b7bb0">2</text>
+<line x1="476.7" y1="262" x2="476.7" y2="452" stroke="#1c2756" stroke-width="1"/>
+<text x="476.66666666666663" y="470" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" fill="#6b7bb0">4</text>
+<line x1="610.0" y1="262" x2="610.0" y2="452" stroke="#1c2756" stroke-width="1"/>
+<text x="610.0" y="470" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" fill="#6b7bb0">6</text>
+<line x1="743.3" y1="262" x2="743.3" y2="452" stroke="#1c2756" stroke-width="1"/>
+<text x="743.3333333333333" y="470" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" fill="#6b7bb0">8</text>
+<text x="40" y="284" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600" fill="#dfe6ff">JavaScript</text>
+<rect x="210" y="268" width="600.0" height="22" rx="6" fill="#e51376"/>
+<text x="822.0" y="284" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="800" fill="#ffffff">9</text>
+<text x="40" y="336" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600" fill="#dfe6ff">Python</text>
+<rect x="210" y="320" width="466.7" height="22" rx="6" fill="#0e77ee"/>
+<text x="688.6666666666667" y="336" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="800" fill="#ffffff">7</text>
+<text x="40" y="388" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600" fill="#dfe6ff">HTML</text>
+<rect x="210" y="372" width="133.3" height="22" rx="6" fill="#02d3b0"/>
+<text x="355.3333333333333" y="388" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="800" fill="#ffffff">2</text>
+<text x="40" y="440" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600" fill="#dfe6ff">Jupyter Notebook</text>
+<rect x="210" y="424" width="66.7" height="22" rx="6" fill="#a06bff"/>
+<text x="288.66666666666663" y="440" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="800" fill="#ffffff">1</text>
+<line x1="40" y1="492" x2="1160" y2="492" stroke="#26326b" stroke-width="1.2"/>
+<text x="40" y="528" text-anchor="start" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">Code composition by bytes</text>
+<text x="1160" y="528" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" fill="#6b7bb0" letter-spacing="1.2">1.06 MB TOTAL</text>
+<clipPath id="stackClip"><rect x="40" y="544" width="1120" height="16" rx="8"/></clipPath>
+<g clip-path="url(#stackClip)">
+<rect x="40.00" y="544" width="346.93" height="16" fill="#a06bff"/>
+<rect x="386.33" y="544" width="305.72" height="16" fill="#e51376"/>
+<rect x="691.44" y="544" width="262.64" height="16" fill="#0e77ee"/>
+<rect x="953.48" y="544" width="104.81" height="16" fill="#57c7ff"/>
+<rect x="1057.69" y="544" width="101.08" height="16" fill="#02d3b0"/>
+<rect x="1158.17" y="544" width="2.43" height="16" fill="#5a6aa0"/>
+</g>
+<rect x="40" y="581" width="12" height="12" rx="3" fill="#a06bff"/>
+<text x="60" y="592" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="600" fill="#dfe6ff">Jupyter Notebook</text>
+<text x="380" y="592" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#93a3dd">30.9%</text>
+<rect x="420" y="581" width="12" height="12" rx="3" fill="#e51376"/>
+<text x="440" y="592" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="600" fill="#dfe6ff">JavaScript</text>
+<text x="760" y="592" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#93a3dd">27.2%</text>
+<rect x="800" y="581" width="12" height="12" rx="3" fill="#0e77ee"/>
+<text x="820" y="592" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="600" fill="#dfe6ff">Python</text>
+<text x="1140" y="592" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#93a3dd">23.4%</text>
+<rect x="40" y="611" width="12" height="12" rx="3" fill="#57c7ff"/>
+<text x="60" y="622" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="600" fill="#dfe6ff">CSS</text>
+<text x="380" y="622" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#93a3dd">9.3%</text>
+<rect x="420" y="611" width="12" height="12" rx="3" fill="#02d3b0"/>
+<text x="440" y="622" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="600" fill="#dfe6ff">HTML</text>
+<text x="760" y="622" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#93a3dd">9.0%</text>
+<rect x="800" y="611" width="12" height="12" rx="3" fill="#5a6aa0"/>
+<text x="820" y="622" text-anchor="start" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="600" fill="#dfe6ff">Dockerfile</text>
+<text x="1140" y="622" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#93a3dd">0.2%</text>
+</svg>

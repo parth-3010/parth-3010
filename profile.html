@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parth · Interactive Profile</title>
+<meta name="description" content="Interactive Trance-themed profile for Parth (parth-3010): live charts, project explorer, and the local-first build pipeline.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="vendor/chart.umd.min.js"></script>
+<script src="vendor/anime.min.js"></script>
+<style>
+  :root {
+    --bg: #00021b;
+    --surface: #0b1233;
+    --panel: #18214c;
+    --line: #26326b;
+    --grid: #1c2756;
+    --text: #ffffff;
+    --text-2: #dfe6ff;
+    --muted: #93a3dd;
+    --faint: #6b7bb0;
+    --pink: #e51376;
+    --blue: #0e77ee;
+    --mint: #02d3b0;
+    --cyan: #57c7ff;
+    --violet: #a06bff;
+    --radius: 14px;
+    --mono: "Roboto Mono", ui-monospace, Consolas, monospace;
+    --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-2);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* ambient Trance glow */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(720px 420px at 12% -6%, rgba(229, 19, 118, 0.16), transparent 65%),
+      radial-gradient(760px 460px at 92% 2%, rgba(14, 119, 238, 0.18), transparent 65%),
+      radial-gradient(600px 500px at 50% 110%, rgba(2, 211, 176, 0.07), transparent 60%);
+  }
+  ::selection { background: var(--pink); color: #fff; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; }
+
+  /* ---------- nav ---------- */
+  header.nav {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(12px);
+    background: rgba(0, 2, 27, 0.78);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; gap: 20px; height: 60px; }
+  .logo {
+    font-family: var(--mono); font-weight: 700; font-size: 15px;
+    color: var(--text); text-decoration: none; letter-spacing: -0.02em;
+  }
+  .logo .prompt { color: var(--pink); }
+  .logo .caret { color: var(--blue); animation: hue 5s linear infinite; }
+  nav.links { display: flex; gap: 4px; margin-left: 8px; }
+  nav.links a {
+    font-family: var(--mono); font-size: 12.5px; color: var(--muted);
+    text-decoration: none; padding: 7px 11px; border-radius: 8px;
+    transition: color .15s, background .15s;
+  }
+  nav.links a:hover { color: var(--text); background: var(--panel); }
+  .nav-cta { margin-left: auto; display: flex; gap: 8px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+    padding: 9px 15px; border-radius: 9px; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform .12s ease, box-shadow .2s ease, border-color .15s, background .15s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--pink); color: #fff; box-shadow: 0 8px 26px -10px rgba(229,19,118,.7); }
+  .btn-primary:hover { box-shadow: 0 10px 32px -8px rgba(229,19,118,.85); transform: translateY(-1px); }
+  .btn-ghost { border-color: var(--line); color: var(--text-2); background: rgba(24,33,76,.35); }
+  .btn-ghost:hover { border-color: var(--blue); color: #fff; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 84px 0 40px; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; font-weight: 700;
+    letter-spacing: .28em; text-transform: uppercase; color: var(--pink);
+    margin: 0 0 18px; display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 3px; border-radius: 2px; background: var(--pink); animation: hue-bg 5s linear infinite; }
+  h1.title {
+    font-family: var(--mono); font-weight: 700; letter-spacing: -0.04em;
+    font-size: clamp(56px, 9vw, 104px); line-height: .95; margin: 0 0 20px; color: var(--text);
+  }
+  h1.title .caret { color: var(--pink); font-weight: 400; animation: blink 1.1s steps(1) infinite, hue 5s linear infinite; }
+  .lede { max-width: 60ch; font-size: clamp(16px, 2vw, 19px); color: var(--muted); margin: 0 0 28px; }
+  .lede strong { color: var(--text-2); font-weight: 600; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+  .fact-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .fact {
+    font-family: var(--mono); font-size: 12.5px; color: var(--muted);
+    border: 1px solid var(--line); background: rgba(11,18,51,.7);
+    padding: 7px 13px; border-radius: 999px;
+  }
+  .fact b { color: var(--text); font-weight: 700; }
+  .fact .dot { color: var(--pink); padding: 0 2px; }
+
+  /* ---------- sections ---------- */
+  section.block { padding: 46px 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; flex-wrap: wrap; }
+  .sec-index { font-family: var(--mono); font-size: 12px; color: var(--pink); font-weight: 700; letter-spacing: .2em; }
+  h2 { font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -0.025em; color: var(--text); margin: 0; font-weight: 800; }
+  .sec-sub { color: var(--faint); font-size: 14px; margin: 0 0 0 auto; font-family: var(--mono); }
+
+  /* ---------- stats ---------- */
+  .stats-grid { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 14px; }
+  .stat {
+    background: linear-gradient(180deg, rgba(24,33,76,.55), rgba(11,18,51,.85));
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 18px;
+  }
+  .stat.hero-stat { border-color: rgba(229,19,118,.45); box-shadow: inset 0 0 0 1px rgba(229,19,118,.08); }
+  .stat .num { font-family: var(--mono); font-weight: 700; font-size: clamp(34px, 4.4vw, 52px); line-height: 1; color: var(--text); }
+  .stat.hero-stat .num { color: var(--pink); animation: hue 5s linear infinite; }
+  .stat .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin-top: 10px; }
+
+  /* ---------- charts ---------- */
+  .charts { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px 22px 18px;
+  }
+  .card h3 { margin: 0 0 4px; font-size: 15.5px; color: var(--text); font-weight: 700; }
+  .card .hint { margin: 0 0 16px; font-family: var(--mono); font-size: 11px; color: var(--faint); letter-spacing: .08em; }
+  .chart-box { position: relative; height: 280px; }
+  .chart-box.tall { height: 300px; }
+  .charts .card.wide { grid-column: 1 / -1; }
+  .charts .card.wide .chart-box { height: 240px; max-width: 720px; }
+
+  /* ---------- projects ---------- */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .filter {
+    font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+    color: var(--muted); background: transparent; border: 1px solid var(--line);
+    padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: all .15s;
+  }
+  .filter:hover { color: var(--text); border-color: var(--blue); }
+  .filter.active { background: var(--pink); border-color: var(--pink); color: #fff; box-shadow: 0 6px 20px -8px rgba(229,19,118,.8); }
+  .filter .count { opacity: .7; margin-left: 5px; font-size: 11px; }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+  .project {
+    display: flex; flex-direction: column; gap: 10px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; position: relative; overflow: hidden;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .project::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--accent, var(--pink)); opacity: .85; }
+  .project:hover { transform: translateY(-3px); border-color: var(--accent, var(--pink)); box-shadow: 0 22px 44px -26px rgba(0,0,0,.9); }
+  .p-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .p-name { font-family: var(--mono); font-weight: 700; font-size: 16.5px; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+  .p-name:hover { color: var(--accent, var(--pink)); }
+  .p-lang { font-family: var(--mono); font-size: 10.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .p-lang .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .p-desc { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .tag { font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--accent, var(--pink)); background: color-mix(in srgb, var(--accent, var(--pink)) 12%, transparent); padding: 3px 9px; border-radius: 999px; }
+  .p-links { display: flex; gap: 16px; margin-top: 4px; font-family: var(--mono); font-size: 12.5px; font-weight: 600; }
+  .p-links a { color: var(--text-2); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; transition: color .15s, border-color .15s; }
+  .p-links a:hover { color: var(--accent, var(--pink)); border-color: var(--accent, var(--pink)); }
+  .p-links a.live { color: var(--accent, var(--pink)); border-color: color-mix(in srgb, var(--accent, var(--pink)) 45%, transparent); }
+
+  /* ---------- build diagram ---------- */
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+  .node {
+    font-family: var(--mono); font-size: 12.5px; font-weight: 600; text-align: center;
+    border: 1px solid var(--line); background: var(--panel); color: var(--text-2);
+    border-radius: 11px; padding: 13px 15px; min-width: 120px; display: flex; align-items: center; justify-content: center;
+  }
+  .node.pink { background: rgba(229,19,118,.16); border-color: var(--pink); color: #ffd3e6; }
+  .node.blue { background: rgba(14,119,238,.16); border-color: var(--blue); color: #d6e6ff; }
+  .node.mint { background: rgba(2,211,176,.13); border-color: var(--mint); color: #c7f7ee; }
+  .node small { display: block; font-weight: 500; opacity: .75; font-size: 10.5px; margin-top: 2px; }
+  .arrow { display: flex; align-items: center; color: var(--pink); font-family: var(--mono); font-size: 18px; font-weight: 700; }
+  .flow-note { margin-top: 18px; font-family: var(--mono); font-size: 12.5px; color: var(--faint); border-left: 2px solid var(--blue); padding: 4px 0 4px 14px; }
+
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid var(--line); margin-top: 50px; padding: 34px 0 46px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+  .foot .links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot a { font-family: var(--mono); font-size: 12.5px; color: var(--muted); text-decoration: none; }
+  .foot a:hover { color: var(--pink); }
+  .foot .note { width: 100%; font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin-top: 14px; }
+
+  .reveal { opacity: 0; }
+
+  @keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+  @keyframes hue { 0%, 100% { color: var(--pink); } 50% { color: var(--blue); } }
+  @keyframes hue-bg { 0%, 100% { background: var(--pink); } 50% { background: var(--blue); } }
+
+  @media (max-width: 900px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat.hero-stat { grid-column: 1 / -1; }
+    .charts { grid-template-columns: 1fr; }
+    nav.links { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top"><span class="prompt">parth@trance</span>:~$ <span class="caret">▋</span></a>
+    <nav class="links">
+      <a href="#stats">stats</a>
+      <a href="#charts">charts</a>
+      <a href="#projects">projects</a>
+      <a href="#build">build</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="https://github.com/parth-3010/parth-3010">GitHub</a>
+      <a class="btn btn-primary" href="https://parth-3010.github.io/">Portfolio ↗</a>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="eyebrow reveal">GitHub profile · interactive edition</p>
+    <h1 class="title reveal">Parth<span class="caret">|</span></h1>
+    <p class="lede reveal">
+      I build <strong>practical AI &amp; developer tools</strong> and small
+      <strong>local-first web apps</strong> — mostly Python and JavaScript,
+      with no unnecessary dependencies. This page renders the same live data as
+      the GitHub profile README, with real charts and motion.
+    </p>
+    <div class="hero-actions reveal">
+      <a class="btn btn-primary" href="#projects">Explore 13 projects</a>
+      <a class="btn btn-ghost" href="https://github.com/parth-3010?tab=repositories">All repositories ↗</a>
+      <a class="btn btn-ghost" href="https://parth-3010.github.io/parth-3010/">Static profile page</a>
+    </div>
+    <div class="fact-row reveal">
+      <span class="fact"><b>13</b> projects</span>
+      <span class="fact"><b>8</b> live demos</span>
+      <span class="fact"><b>189</b> unit tests</span>
+      <span class="fact"><b>19</b> repos</span>
+      <span class="fact"><b>0</b> API keys required</span>
+      <span class="fact">theme <b>Monkeytype · Trance</b></span>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="block" id="stats">
+    <div class="sec-head">
+      <span class="sec-index">01 / RESULTS</span>
+      <h2>Profile results</h2>
+      <span class="sec-sub">same numbers as the README SVG</span>
+    </div>
+    <div class="stats-grid">
+      <div class="stat hero-stat"><div class="num" data-count="13">0</div><div class="lbl">Projects shipped</div></div>
+      <div class="stat"><div class="num" data-count="8">0</div><div class="lbl">Live demos</div></div>
+      <div class="stat"><div class="num" data-count="189">0</div><div class="lbl">Unit tests</div></div>
+      <div class="stat"><div class="num" data-count="19">0</div><div class="lbl">Repositories</div></div>
+      <div class="stat"><div class="num" data-count="0">0</div><div class="lbl">API keys needed</div></div>
+    </div>
+  </section>
+
+  <!-- CHARTS -->
+  <section class="block" id="charts">
+    <div class="sec-head">
+      <span class="sec-index">02 / CHARTS</span>
+      <h2>Code &amp; language data</h2>
+      <span class="sec-sub">Chart.js · GitHub language API</span>
+    </div>
+    <div class="charts">
+      <div class="card reveal">
+        <h3>Projects by primary language</h3>
+        <p class="hint">REPOSITORY COUNT · 19 PUBLIC REPOS</p>
+        <div class="chart-box tall"><canvas id="langBar"></canvas></div>
+      </div>
+      <div class="card reveal">
+        <h3>Code composition by bytes</h3>
+        <p class="hint">1.06 MB ACROSS ALL REPOS</p>
+        <div class="chart-box tall"><canvas id="byteDoughnut"></canvas></div>
+      </div>
+      <div class="card wide reveal">
+        <h3>Projects by category</h3>
+        <p class="hint">13 ORIGINAL PROJECTS · 8 SHIP A LIVE DEMO</p>
+        <div class="chart-box"><canvas id="catBar"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="block" id="projects">
+    <div class="sec-head">
+      <span class="sec-index">03 / WORK</span>
+      <h2>Project explorer</h2>
+      <span class="sec-sub">filter · hover · open</span>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="projects-grid" id="projectGrid"></div>
+  </section>
+
+  <!-- BUILD -->
+  <section class="block" id="build">
+    <div class="sec-head">
+      <span class="sec-index">04 / PIPELINE</span>
+      <h2>How it's built</h2>
+      <span class="sec-sub">local-first architecture</span>
+    </div>
+    <div class="card reveal">
+      <div class="flow">
+        <div class="node pink">You</div>
+        <div class="arrow">→</div>
+        <div class="node blue">Browser UI<small>vanilla JS / React</small></div>
+        <div class="arrow">→</div>
+        <div class="node">localStorage + JSON</div>
+        <div class="arrow">+</div>
+        <div class="node">Local index<small>BM25 · dHash · graph</small></div>
+        <div class="arrow">→</div>
+        <div class="node">Your files<small>Markdown vault / images</small></div>
+      </div>
+      <div class="flow" style="margin-top:10px;">
+        <div class="node blue">GitHub Actions<small>tests + deploy</small></div>
+        <div class="arrow">→</div>
+        <div class="node mint">GitHub Pages<small>live demos</small></div>
+        <div class="arrow">→</div>
+        <div class="node blue">Browser UI</div>
+        <div class="arrow" style="margin-left:18px;">⇢</div>
+        <div class="node mint">Optional LLM<small>OpenAI-compatible</small></div>
+      </div>
+      <p class="flow-note">No accounts, no telemetry, no required API keys. Every original project ships unit tests and a CI workflow, and is MIT-licensed.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="links">
+      <a href="https://github.com/parth-3010">github.com/parth-3010</a>
+      <a href="https://parth-3010.github.io/">Portfolio</a>
+      <a href="https://parth-3010.github.io/habit-grid/">Habit Grid</a>
+      <a href="https://parth-3010.github.io/regex-gym/">Regex Gym</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+    <div class="note">
+      Built with Chart.js, Anime.js, CSS custom properties and zero build step ·
+      Trance theme tokens from Monkeytype · Data generated by tools/generate_assets.py
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------------- data (mirrors the GitHub API snapshot) ---------------- */
+const LANG_COLORS = {
+  JavaScript: "#e51376", Python: "#0e77ee", HTML: "#02d3b0",
+  CSS: "#57c7ff", "Jupyter Notebook": "#a06bff", Dockerfile: "#5a6aa0"
+};
+const CAT_COLORS = { ai: "#e51376", tools: "#0e77ee", web: "#02d3b0" };
+
+const PROJECTS = [
+  { name: "mini-agent-graph", cat: "ai", lang: "Python", accent: "#e51376",
+    desc: "Dependency-free stateful graph + tool-using ReAct runtime with retries, routing, tracing and an offline demo.",
+    tags: ["agents", "graphs", "stdlib"] },
+  { name: "notes-rag", cat: "ai", lang: "Python", accent: "#e51376",
+    desc: "Local-first RAG over Markdown vaults: incremental BM25 index, cited answers, optional LLM and a local chat UI.",
+    tags: ["rag", "bm25", "markdown"] },
+  { name: "envguard", cat: "tools", lang: "Python", accent: "#0e77ee",
+    desc: "Zero-dependency secret scanner for files and the git staging area, with entropy detection and a pre-commit hook.",
+    tags: ["security", "cli", "git-hooks"] },
+  { name: "frame-finder", cat: "tools", lang: "Python", accent: "#0e77ee",
+    desc: "Duplicate and near-duplicate image finder using dHash/aHash perceptual hashes and union-find grouping.",
+    tags: ["vision", "hashing", "pillow"] },
+  { name: "tiny-summarize", cat: "tools", lang: "Python", accent: "#0e77ee",
+    desc: "Extractive summarization in pure Python: TextRank, TF-IDF and lead baselines with an MMR diversity pass.",
+    tags: ["nlp", "textrank", "stdlib"] },
+  { name: "habit-grid", cat: "web", lang: "JavaScript", accent: "#02d3b0", live: true,
+    desc: "Offline habit tracker with 12-week contribution grids, streaks, stats, export/import and themes. v2 on React 19.",
+    tags: ["react", "vite", "tailwind"] },
+  { name: "kanban-lite", cat: "web", lang: "JavaScript", accent: "#02d3b0", live: true,
+    desc: "Local-first kanban with drag-and-drop, keyboard-accessible controls, live announcements and JSON backups.",
+    tags: ["drag-drop", "a11y", "localStorage"] },
+  { name: "settle-up", cat: "web", lang: "JavaScript", accent: "#02d3b0", live: true,
+    desc: "Split expenses and settle debts with the fewest transfers — cent-exact balances, saved in the browser.",
+    tags: ["finance", "algorithms", "localStorage"] },
+  { name: "flashcards", cat: "web", lang: "JavaScript", accent: "#02d3b0", live: true,
+    desc: "Spaced-repetition flashcards on the SM-2 algorithm with due queues, grading shortcuts and deck stats.",
+    tags: ["sm-2", "learning", "localStorage"] },
+  { name: "regex-gym", cat: "web", lang: "JavaScript", accent: "#02d3b0", live: true,
+    desc: "Forty guided regex challenges with a live match highlighter, hints and locally saved progress.",
+    tags: ["regex", "learning", "umd"] },
+  { name: "pathfinder-lab", cat: "web", lang: "JavaScript", accent: "#02d3b0", live: true,
+    desc: "Animated BFS, DFS, Dijkstra and A* on a paintable grid with generated mazes and live search stats.",
+    tags: ["canvas", "a-star", "algorithms"] },
+  { name: "knight-tour", cat: "web", lang: "JavaScript", accent: "#02d3b0", live: true,
+    desc: "Warnsdorff + backtracking knight's tours on 5×5–8×8 boards, replayed move by move on canvas.",
+    tags: ["canvas", "backtracking", "animation"] },
+  { name: "minisweeper", cat: "web", lang: "JavaScript", accent: "#02d3b0", live: true,
+    desc: "Seeded minesweeper with first-click safety, flood fill, chording, autosave and per-difficulty best times.",
+    tags: ["game", "localStorage", "a11y"] }
+];
+
+const FILTERS = [
+  { id: "all", label: "All" },
+  { id: "ai", label: "AI & Agents" },
+  { id: "tools", label: "Dev Tools" },
+  { id: "web", label: "Web Apps" }
+];
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------------- project grid + filters ---------------- */
+const grid = document.getElementById("projectGrid");
+const filtersEl = document.getElementById("filters");
+
+function projectCard(p) {
+  const live = p.live
+    ? `<a class="live" href="https://parth-3010.github.io/${p.name}/">Live ↗</a>` : "";
+  return `
+  <article class="project" style="--accent:${p.accent}">
+    <div class="p-top">
+      <a class="p-name" href="https://github.com/parth-3010/${p.name}">${p.name}</a>
+      <span class="p-lang"><span class="dot"></span>${p.lang}</span>
+    </div>
+    <p class="p-desc">${p.desc}</p>
+    <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+    <div class="p-links">
+      <a href="https://github.com/parth-3010/${p.name}">Source</a>
+      ${live}
+    </div>
+  </article>`;
+}
+
+function renderProjects(cat) {
+  const list = cat === "all" ? PROJECTS : PROJECTS.filter(p => p.cat === cat);
+  grid.innerHTML = list.map(projectCard).join("");
+  if (!reduceMotion && window.anime) {
+    anime({
+      targets: "#projectGrid .project",
+      opacity: [0, 1], translateY: [16, 0],
+      delay: anime.stagger(45), duration: 520, easing: "easeOutCubic"
+    });
+  }
+}
+
+FILTERS.forEach((f, i) => {
+  const count = f.id === "all" ? PROJECTS.length : PROJECTS.filter(p => p.cat === f.id).length;
+  const b = document.createElement("button");
+  b.className = "filter" + (i === 0 ? " active" : "");
+  b.dataset.cat = f.id;
+  b.innerHTML = `${f.label}<span class="count">${count}</span>`;
+  b.addEventListener("click", () => {
+    filtersEl.querySelectorAll(".filter").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    renderProjects(f.id);
+  });
+  filtersEl.appendChild(b);
+});
+renderProjects("all");
+
+/* ---------------- charts ---------------- */
+if (window.Chart) {
+  Chart.defaults.color = "#93a3dd";
+  Chart.defaults.font.family = "'Roboto Mono', ui-monospace, monospace";
+  Chart.defaults.font.size = 11.5;
+
+  const tooltip = {
+    backgroundColor: "#0b1233", titleColor: "#ffffff", bodyColor: "#dfe6ff",
+    borderColor: "#26326b", borderWidth: 1, padding: 12, cornerRadius: 9,
+    titleFont: { weight: "700" }
+  };
+  const gridColor = "#1c2756";
+
+  new Chart(document.getElementById("langBar"), {
+    type: "bar",
+    data: {
+      labels: ["JavaScript", "Python", "HTML", "Jupyter"],
+      datasets: [{
+        data: [9, 7, 2, 1],
+        backgroundColor: ["#e51376", "#0e77ee", "#02d3b0", "#a06bff"],
+        borderRadius: 7, barThickness: 20
+      }]
+    },
+    options: {
+      indexAxis: "y", responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip },
+      scales: {
+        x: { beginAtZero: true, max: 10, ticks: { stepSize: 2, color: "#6b7bb0" }, grid: { color: gridColor } },
+        y: { grid: { display: false }, ticks: { color: "#dfe6ff", font: { size: 12.5, weight: "600" } } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById("byteDoughnut"), {
+    type: "doughnut",
+    data: {
+      labels: ["Jupyter", "JavaScript", "Python", "CSS", "HTML", "Docker"],
+      datasets: [{
+        data: [327724, 288729, 247965, 98611, 95084, 1731],
+        backgroundColor: ["#a06bff", "#e51376", "#0e77ee", "#57c7ff", "#02d3b0", "#5a6aa0"],
+        borderColor: "#0b1233", borderWidth: 3, hoverOffset: 6
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: "66%",
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 10, boxHeight: 10, padding: 12, color: "#93a3dd", font: { size: 10.5 } } },
+        tooltip: { ...tooltip, callbacks: { label: c => {
+          const total = c.dataset.data.reduce((a, b) => a + b, 0);
+          const pct = (c.parsed / total * 100).toFixed(1);
+          return ` ${c.label}: ${pct}%`;
+        } } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById("catBar"), {
+    type: "bar",
+    data: {
+      labels: ["AI & Agents", "Developer Tools", "Web Apps"],
+      datasets: [{
+        data: [2, 3, 8],
+        backgroundColor: ["#e51376", "#0e77ee", "#02d3b0"],
+        borderRadius: 9, barThickness: 52
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip },
+      scales: {
+        y: { beginAtZero: true, ticks: { stepSize: 2, color: "#6b7bb0" }, grid: { color: gridColor } },
+        x: { grid: { display: false }, ticks: { color: "#dfe6ff", font: { size: 13, weight: "700" } } }
+      }
+    }
+  });
+}
+
+/* ---------------- motion ---------------- */
+if (!reduceMotion && window.anime) {
+  anime.timeline({ easing: "easeOutCubic" })
+    .add({ targets: ".hero .reveal", opacity: [0, 1], translateY: [22, 0], delay: anime.stagger(90), duration: 650 });
+
+  // count-up when stats scroll into view
+  const nums = document.querySelectorAll("[data-count]");
+  const runCount = (el) => {
+    const target = Number(el.dataset.count);
+    const state = { v: 0 };
+    anime({
+      targets: state, v: target, duration: 1500, easing: "easeOutExpo",
+      update: () => { el.textContent = Math.round(state.v); }
+    });
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { runCount(e.target); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.6 });
+  nums.forEach(n => io.observe(n));
+
+  // generic reveal on scroll
+  const revealIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        anime({ targets: e.target, opacity: [0, 1], translateY: [24, 0], duration: 700, easing: "easeOutCubic" });
+        revealIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".card.reveal, .sec-head").forEach(el => {
+    el.classList.add("reveal");
+    revealIO.observe(el);
+  });
+} else {
+  document.querySelectorAll(".reveal").forEach(el => el.style.opacity = 1);
+}
+</script>
+</body>
+</html>
